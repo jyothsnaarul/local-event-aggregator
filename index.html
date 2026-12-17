@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Events & Festivals</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #222;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h2 {
+    font-size: 24px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #1e3a8a, #6366f1);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+.section-title {
+    margin-bottom: 20px;
+    color: #172554;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+input, select, textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 100%;
+    font-size: 15px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 180px;
+}
+
+button {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #3730a3;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.event-card {
+    background: white;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 3px 12px #00000012;
+    border-top: 4px solid #6366f1;
+}
+
+.event-card h3 {
+    color: #172554;
+    margin-bottom: 12px;
+}
+
+.event-card p {
+    margin: 9px 0;
+    color: #555;
+    line-height: 1.5;
+}
+
+.category {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #3730a3;
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.delete-btn {
+    background: #dc2626;
+    margin-top: 12px;
+}
+
+.delete-btn:hover {
+    background: #991b1b;
+}
+
+.form-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 40px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.form-section h2 {
+    color: #172554;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav a {
+        margin: 6px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🎉 Event Explorer</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#add">Add Event</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Discover Local Events & Festivals</h1>
+    <p>Explore celebrations, cultural festivals and exciting events near you!</p>
+</section>
+
+<div class="container" id="events">
+
+    <h2 class="section-title">Explore Events</h2>
+
+    <div class="search-box">
+        <input type="text" id="search"
+        placeholder="Search event name or location..."
+        oninput="displayEvents()">
+
+        <select id="filter" onchange="displayEvents()">
+            <option value="All">All Categories</option>
+            <option value="Festival">Festival</option>
+            <option value="Music">Music</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Food">Food</option>
+            <option value="Sports">Sports</option>
+        </select>
+    </div>
+
+    <div class="event-grid" id="eventList"></div>
+
+    <section class="form-section" id="add">
+        <h2>Add a New Event</h2>
+
+        <form id="eventForm">
+
+            <div class="form-group">
+                <label>Event Name</label>
+                <input type="text" id="name"
+                placeholder="Enter event name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text" id="location"
+                placeholder="Enter event location" required>
+            </div>
+
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <div class="form-group">
+                <label>Time</label>
+                <input type="time" id="time" required>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Festival">Festival</option>
+                    <option value="Music">Music</option>
+                    <option value="Cultural">Cultural</option>
+                    <option value="Food">Food</option>
+                    <option value="Sports">Sports</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="description" rows="4"
+                placeholder="Enter event description"
+                required></textarea>
+            </div>
+
+            <button type="submit">Add Event</button>
+
+        </form>
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2026 Event Explorer | Local Event & Festival Information Aggregator</p>
+</footer>
+
+<script>
+
+let events = JSON.parse(localStorage.getItem("events")) || [
+    {
+        id: 1,
+        name: "Mysuru Dasara",
+        location: "Mysuru",
+        date: "2026-10-12",
+        time: "18:00",
+        category: "Festival",
+        description: "A famous cultural festival celebrating the traditions and heritage of Mysuru."
+    },
+    {
+        id: 2,
+        name: "Music Concert",
+        location: "Bengaluru",
+        date: "2026-12-25",
+        time: "17:00",
+        category: "Music",
+        description: "Enjoy live music performances and entertainment."
+    },
+    {
+        id: 3,
+        name: "Food Festival",
+        location: "Bengaluru",
+        date: "2026-12-28",
+        time: "11:00",
+        category: "Food",
+        description: "Explore delicious local dishes and traditional foods."
+    }
+];
+
+function saveEvents() {
+    localStorage.setItem("events", JSON.stringify(events));
+}
+
+function displayEvents() {
+
+    const list = document.getElementById("eventList");
+    const search = document.getElementById("search").value.toLowerCase();
+    const filter = document.getElementById("filter").value;
+
+    list.innerHTML = "";
+
+    const filtered = events.filter(event => {
+
+        const matchesSearch =
+            event.name.toLowerCase().includes(search) ||
+            event.location.toLowerCase().includes(search);
+
+        const matchesCategory =
+            filter === "All" || event.category === filter;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    if (filtered.length === 0) {
+        list.innerHTML = "<p>No events found.</p>";
+        return;
+    }
+
+    filtered.forEach(event => {
+
+        const card = document.createElement("div");
+        card.className = "event-card";
+
+        const title = document.createElement("h3");
+        title.textContent = event.name;
+
+        const category = document.createElement("span");
+        category.className = "category";
+        category.textContent = event.category;
+
+        const location = document.createElement("p");
+        location.textContent = "📍 Location: " + event.location;
+
+        const date = document.createElement("p");
+        date.textContent = "📅 Date: " + event.date;
+
+        const time = document.createElement("p");
+        time.textContent = "⏰ Time: " + event.time;
+
+        const description = document.createElement("p");
+        description.textContent = event.description;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-btn";
+        deleteButton.textContent = "Delete Event";
+
+        deleteButton.onclick = function() {
+            deleteEvent(event.id);
+        };
+
+        card.append(
+            title, category, location, date,
+            time, description, deleteButton
+        );
+
+        list.appendChild(card);
+    });
+}
+
+document.getElementById("eventForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const newEvent = {
+        id: Date.now(),
+        name: document.getElementById("name").value.trim(),
+        location: document.getElementById("location").value.trim(),
+        date: document.getElementById("date").value,
+        time: document.getElementById("time").value,
+        category: document.getElementById("category").value,
+        description: document.getElementById("description").value.trim()
+    };
+
+    events.push(newEvent);
+
+    saveEvents();
+    displayEvents();
+
+    this.reset();
+
+    alert("Event added successfully!");
+});
+
+function deleteEvent(id) {
+
+    if (confirm("Are you sure you want to delete this event?")) {
+        events = events.filter(event => event.id !== id);
+        saveEvents();
+        displayEvents();
+    }
+}
+
+displayEvents();
+
+</script>
+
+</body>
+</html>
